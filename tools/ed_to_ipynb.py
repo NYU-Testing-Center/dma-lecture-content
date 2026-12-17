@@ -515,10 +515,6 @@ def demo_banner(title: str) -> str:
     return f"""<div style="
     border-left:10px solid {DEMO};background:{DEMO_TINT};
     border-radius:0 10px 10px 0;padding:0.75em 1.1em;margin-bottom:0.6em;">
-  <span style="font-size:0.58em;font-weight:800;letter-spacing:0.16em;
-               text-transform:uppercase;color:{DEMO};">
-    &#128200; Live Example
-  </span>
   <div style="font-size:1.08em;font-weight:800;color:{INK};margin-top:0.2em;">
     {esc_html(title)}
   </div>
