@@ -1,299 +1,160 @@
 [
  {
+  "number": 0,
+  "title": "Syllabus",
+  "file": "lecture-00-syllabus.ipynb"
+ },
+ {
   "number": 1,
   "title": "Course Introduction and Python Basics",
-  "file": "lecture-01-overview-of-tooling-for-data-management-and-analysis.ipynb",
-  "cells": 11,
-  "content": 9,
-  "demo": 0,
-  "exercise": 0
+  "file": "lecture-01-course-introduction-and-python-basics.ipynb"
  },
  {
   "number": 2,
-  "title": "Python Fundamentals",
-  "file": "lecture-02-python-fundamentals.ipynb",
-  "cells": 35,
-  "content": 14,
-  "demo": 1,
-  "exercise": 0
+  "title": "Python Fundamentals and Reading Files",
+  "file": "lecture-02-python-fundamentals-and-reading-files.ipynb"
  },
  {
   "number": 3,
-  "title": "Reading and Writing Files in Python",
-  "file": "lecture-03-reading-and-writing-files-in-python.ipynb",
-  "cells": 12,
-  "content": 2,
-  "demo": 3,
-  "exercise": 1
+  "title": "Lists, Dictionaries and Sets",
+  "file": "lecture-03-lists-dictionaries-and-sets.ipynb"
  },
  {
   "number": 4,
-  "title": "Python Sequences, Dictionaries, and Sets",
-  "file": "lecture-04-python-sequences-dictionaries-and-sets.ipynb",
-  "cells": 92,
-  "content": 40,
-  "demo": 0,
-  "exercise": 6
+  "title": "Tuples, CSV Files and Functions",
+  "file": "lecture-04-tuples-csv-files-and-functions.ipynb"
  },
  {
   "number": 5,
-  "title": "Functions and Functions as Arguments; Lambda",
-  "file": "lecture-05-functions-and-functions-as-arguments-lambda.ipynb",
-  "cells": 36,
-  "content": 14,
-  "demo": 0,
-  "exercise": 5
+  "title": "Lambda, map, filter and Decorators",
+  "file": "lecture-05-lambda-map-filter-and-decorators.ipynb"
  },
  {
   "number": 6,
-  "title": "Decorators",
-  "file": "lecture-06-decorators.ipynb",
-  "cells": 39,
-  "content": 13,
-  "demo": 0,
-  "exercise": 3
+  "title": "More Decorators, Named Tuples and Classes",
+  "file": "lecture-06-more-decorators-named-tuples-and-classes.ipynb"
  },
  {
   "number": 7,
-  "title": "Python Named Tuples and Classes",
-  "file": "lecture-07-python-named-tuples-and-classes.ipynb",
-  "cells": 35,
-  "content": 14,
-  "demo": 0,
-  "exercise": 2
+  "title": "Iterators, Comprehensions and Generators",
+  "file": "lecture-07-iterators-comprehensions-and-generators.ipynb"
  },
  {
   "number": 8,
-  "title": "Iterators and Comprehensions",
-  "file": "lecture-08-iterators-and-comprehensions.ipynb",
-  "cells": 36,
-  "content": 17,
-  "demo": 1,
-  "exercise": 2
+  "title": "Descriptive Statistics, Covariance and Correlation",
+  "file": "lecture-08-descriptive-statistics-covariance-and-correlation.ipynb"
  },
  {
   "number": 9,
-  "title": "Generators",
-  "file": "lecture-09-generators.ipynb",
-  "cells": 22,
-  "content": 8,
-  "demo": 0,
-  "exercise": 3
+  "title": "Linear Regression",
+  "file": "lecture-09-linear-regression.ipynb"
  },
  {
   "number": 10,
-  "title": "Extracting Data from a Comma-Separated Values File",
-  "file": "lecture-10-extracting-data-from-a-comma-separated-values-file.ipynb",
-  "cells": 9,
-  "content": 1,
-  "demo": 3,
-  "exercise": 0
+  "title": "R-Squared and Log Odds",
+  "file": "lecture-10-r-squared-and-log-odds.ipynb"
  },
  {
   "number": 11,
-  "title": "Simple Descriptive Statistics",
-  "file": "lecture-11-simple-descriptive-statistics.ipynb",
-  "cells": 13,
-  "content": 4,
-  "demo": 2,
-  "exercise": 0
+  "title": "Classification Metrics and Introduction to NumPy",
+  "file": "lecture-11-classification-metrics-and-introduction-to-numpy.ipynb"
  },
  {
   "number": 12,
-  "title": "Covariance and Correlation",
-  "file": "lecture-12-covariance-and-correlation.ipynb",
-  "cells": 30,
-  "content": 2,
-  "demo": 10,
-  "exercise": 0
+  "title": "NumPy: Broadcasting, Slicing and Matrices",
+  "file": "lecture-12-numpy-broadcasting-slicing-and-matrices.ipynb"
  },
  {
   "number": 13,
-  "title": "Linear Regression",
-  "file": "lecture-13-linear-regression.ipynb",
-  "cells": 35,
-  "content": 17,
-  "demo": 4,
-  "exercise": 5
+  "title": "pandas: Series and DataFrames",
+  "file": "lecture-13-pandas-series-and-dataframes.ipynb"
  },
  {
   "number": 14,
-  "title": "Logistic Regression",
-  "file": "lecture-14-logistic-regression.ipynb",
-  "cells": 34,
-  "content": 5,
-  "demo": 4,
-  "exercise": 0
+  "title": "pandas: Selecting, Adding and Updating Data",
+  "file": "lecture-14-pandas-selecting-adding-and-updating-data.ipynb"
  },
  {
   "number": 15,
-  "title": "Introduction to NumPy",
-  "file": "lecture-15-introduction-to-numpy.ipynb",
-  "cells": 80,
-  "content": 33,
-  "demo": 1,
-  "exercise": 2
+  "title": "pandas: Summary Statistics, Grouping and Joining",
+  "file": "lecture-15-pandas-summary-statistics-grouping-and-joining.ipynb"
  },
  {
   "number": 16,
-  "title": "Pandas Part 1: Series and DataFrames",
-  "file": "lecture-16-pandas-part-1-series-and-dataframes.ipynb",
-  "cells": 132,
-  "content": 4,
-  "demo": 63,
-  "exercise": 0
+  "title": "pandas: Cleaning and Transforming Data",
+  "file": "lecture-16-pandas-cleaning-and-transforming-data.ipynb"
  },
  {
   "number": 17,
-  "title": "Pandas Part 2: Selecting, Adding, and Updating Data",
-  "file": "lecture-17-pandas-part-2-selecting-adding-and-updating-data.ipynb",
-  "cells": 60,
-  "content": 0,
-  "demo": 28,
-  "exercise": 2
+  "title": "Introduction to Databases",
+  "file": "lecture-17-introduction-to-databases.ipynb"
  },
  {
   "number": 18,
-  "title": "Pandas Part 3: Applying Functions and Summary Statistics",
-  "file": "lecture-18-pandas-part-3-applying-functions-and-summary-statistics.ipynb",
-  "cells": 44,
-  "content": 0,
-  "demo": 20,
-  "exercise": 2
+  "title": "Introduction to SQLite",
+  "file": "lecture-18-introduction-to-sqlite.ipynb"
  },
  {
   "number": 19,
-  "title": "Pandas Part 4: Cleaning, Transforming, and Joining Data",
-  "file": "lecture-19-pandas-part-4-cleaning-transforming-and-joining-data.ipynb",
-  "cells": 46,
-  "content": 1,
-  "demo": 20,
-  "exercise": 3
+  "title": "SQLite: Joins",
+  "file": "lecture-19-sqlite-joins.ipynb"
  },
  {
   "number": 20,
-  "title": "Pandas Part 5: Indexes, Hierarchical Indexes, and Grouping",
-  "file": "lecture-20-pandas-part-5-indexes-hierarchical-indexes-and-grouping.ipynb",
-  "cells": 29,
-  "content": 1,
-  "demo": 12,
-  "exercise": 2
+  "title": "SQLite: More Joins and Queries",
+  "file": "lecture-20-sqlite-more-joins-and-queries.ipynb"
  },
  {
   "number": 21,
-  "title": "Introduction to Databases",
-  "file": "lecture-21-introduction-to-databases.ipynb",
-  "cells": 38,
-  "content": 31,
-  "demo": 1,
-  "exercise": 1
+  "title": "Subqueries, Views and Window Functions",
+  "file": "lecture-21-subqueries-views-and-window-functions.ipynb"
  },
  {
   "number": 22,
-  "title": "Introduction to SQLite",
-  "file": "lecture-22-introduction-to-sqlite.ipynb",
-  "cells": 140,
-  "content": 10,
-  "demo": 53,
-  "exercise": 12
+  "title": "More Window Functions, Indexes and Constraints",
+  "file": "lecture-22-more-window-functions-indexes-and-constraints.ipynb"
  },
  {
   "number": 23,
-  "title": "Subqueries and Views in SQLite",
-  "file": "lecture-23-subqueries-and-views-in-sqlite.ipynb",
-  "cells": 18,
-  "content": 0,
-  "demo": 8,
-  "exercise": 0
+  "title": "Triggers, and Why Database Design Matters",
+  "file": "lecture-23-triggers-and-why-database-design-matters.ipynb"
  },
  {
   "number": 24,
-  "title": "Indexes in SQLite",
-  "file": "lecture-24-indexes-in-sqlite.ipynb",
-  "cells": 27,
-  "content": 1,
-  "demo": 12,
-  "exercise": 0
+  "title": "Database Normalization",
+  "file": "lecture-24-database-normalization.ipynb"
  },
  {
   "number": 25,
-  "title": "Motivation for Database Design",
-  "file": "lecture-25-motivation-for-database-design.ipynb",
-  "cells": 13,
-  "content": 6,
-  "demo": 2,
-  "exercise": 1
+  "title": "Normalization in Practice, JSON and NoSQL",
+  "file": "lecture-25-normalization-in-practice-json-and-nosql.ipynb"
  },
  {
   "number": 26,
-  "title": "Relational Database Normalization",
-  "file": "lecture-26-relational-database-normalization.ipynb",
-  "cells": 34,
-  "content": 29,
-  "demo": 0,
-  "exercise": 3
+  "title": "MongoDB",
+  "file": "lecture-26-mongodb.ipynb"
  },
  {
   "number": 27,
-  "title": "SQLite Constraints",
-  "file": "lecture-27-sqlite-constraints.ipynb",
-  "cells": 30,
-  "content": 0,
-  "demo": 14,
-  "exercise": 0
+  "title": "MongoDB Aggregation, and Graph Databases",
+  "file": "lecture-27-mongodb-aggregation-and-graph-databases.ipynb"
  },
  {
-  "number": 28,
-  "title": "SQLite Triggers",
-  "file": "lecture-28-sqlite-triggers.ipynb",
-  "cells": 20,
-  "content": 0,
-  "demo": 9,
-  "exercise": 0
+  "number": null,
+  "title": "Reading: Tools for Working with Data",
+  "file": "reading-1-tools-for-working-with-data.ipynb",
+  "after": 1
  },
  {
-  "number": 29,
-  "title": "SQL Window Functions",
-  "file": "lecture-29-sql-window-functions.ipynb",
-  "cells": 58,
-  "content": 4,
-  "demo": 26,
-  "exercise": 0
+  "number": null,
+  "title": "Reading: More on pandas Series and DataFrames",
+  "file": "reading-2-more-on-pandas-series-and-dataframes.ipynb",
+  "after": 14
  },
  {
-  "number": 30,
-  "title": "An Example of Normalization",
-  "file": "lecture-30-an-example-of-normalization.ipynb",
-  "cells": 21,
-  "content": 2,
-  "demo": 8,
-  "exercise": 1
- },
- {
-  "number": 31,
-  "title": "Text File Formats: XML and JSON",
-  "file": "lecture-31-text-file-formats-xml-and-json.ipynb",
-  "cells": 20,
-  "content": 2,
-  "demo": 8,
-  "exercise": 0
- },
- {
-  "number": 32,
-  "title": "Introduction to MongoDB",
-  "file": "lecture-32-introduction-to-mongodb.ipynb",
-  "cells": 128,
-  "content": 15,
-  "demo": 1,
-  "exercise": 3
- },
- {
-  "number": 33,
-  "title": "Graph Databases: Neo4j",
-  "file": "lecture-33-graph-databases-neo4j.ipynb",
-  "cells": 3,
-  "content": 1,
-  "demo": 0,
-  "exercise": 0
+  "number": null,
+  "title": "Reading: More on NoSQL and File Formats",
+  "file": "reading-3-more-on-nosql-and-file-formats.ipynb",
+  "after": 25
  }
 ]
