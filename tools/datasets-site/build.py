@@ -9,16 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', '..', 'datasets')  # published by GitHub Pages
 inv = json.load(open(os.path.join(HERE, 'inventory.json')))
 
-LECTURES = {}
-for f in glob.glob('/Users/matthewzeidenberg/dma-lecture-content/notebooks/lecture-*.ipynb'):
-    m = re.match(r'lecture-(\d+)-(.*)\.ipynb', os.path.basename(f))
-    title = m.group(2).replace('-', ' ')
-    title = re.sub(r'\bsqlite\b', 'SQLite', title.capitalize())
-    title = re.sub(r'\b[Ss]ql\b', 'SQL', title)  # capitalize() makes a leading "sql" "Sql"
-    title = re.sub(r'\b(xml|json|numpy|mongodb|neo4j)\b',
-                   lambda x: {'xml': 'XML', 'json': 'JSON', 'numpy': 'NumPy', 'mongodb': 'MongoDB', 'neo4j': 'Neo4j'}[x.group(1)], title)
-    title = re.sub(r'\bpandas\b', 'pandas', title)
-    LECTURES[int(m.group(1))] = title
+# The lecture titles the site uses
+LECTURES = {m['number']: m['title'] for m in json.load(open(os.path.join(HERE, '..', '..', 'notebooks', 'manifest.json')))
+            if isinstance(m.get('number'), int)}
 
 def kind(name):
     ext = name.rsplit('.', 1)[-1].lower()
