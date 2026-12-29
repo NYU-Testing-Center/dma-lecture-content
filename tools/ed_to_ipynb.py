@@ -537,9 +537,9 @@ COLAB_REPO = "NYU-Testing-Center/dma-lecture-content"
 
 # Runs only in Colab: clone the repo and cd into notebooks/, so the lecture's
 # relative paths to its data files (CSV, JSON, XML, .db, ...) resolve exactly as
-# they do in a codespace. Elsewhere it does nothing.
+# they do on your own machine. Elsewhere it does nothing.
 COLAB_SETUP = f"""# Colab setup: download the course data files this lecture uses.
-# Outside Colab (Codespaces, your own machine) this cell does nothing.
+# Outside Colab this cell does nothing.
 import os, sys
 if "google.colab" in sys.modules:
     if not os.path.exists("/content/dma-lecture-content"):
