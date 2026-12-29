@@ -1,9 +1,7 @@
 <title>DMA Datasets</title>
 <meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* Layout: catalog rail on the left, one dataset workspace on the right; stacks on phones. */
 :root {
@@ -135,7 +133,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
   </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="sql-wasm.js"></script>
 <script src="catalog.js"></script>
 <script>
 (function () {
@@ -192,7 +190,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
         if (typeof initSqlJs !== 'function') throw new Error('sql.js not loaded');
         return await initSqlJs({ locateFile: f => f });
       } catch (e) {
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js');
+        await loadScript('sql-asm.js');
         return await initSqlJs();
       }
     })();

@@ -120,7 +120,8 @@ for d in by_hash.values():
 if os.path.isdir(SITE):
     shutil.rmtree(SITE)
 os.makedirs(os.path.join(SITE, 'data'))
-shutil.copy(os.path.join(HERE, 'sql-wasm.wasm'), os.path.join(SITE, 'sql-wasm.wasm'))
+# sql.js and the fonts: the page loads nothing from other servers
+shutil.copytree(os.path.join(HERE, 'static'), SITE, dirs_exist_ok=True)
 
 # Notes shown under a dataset's name, by its displayed name.
 NOTES = {

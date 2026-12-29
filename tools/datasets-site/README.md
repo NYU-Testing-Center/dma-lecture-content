@@ -17,4 +17,5 @@ python3 build.py       # writes ../../datasets/
 
 `index.html` here is the page source; `build.py` inlines the dataset catalog
 into it. Data files are stored gzip-compressed and base64-encoded as `.txt`.
-`sql-wasm.wasm` is sql.js 1.10.3 from cdnjs.
+`static/` has everything else the page loads: sql.js 1.10.3 and the fonts
+(IBM Plex Mono, IBM Plex Sans and Space Grotesk), so it needs no other server.
