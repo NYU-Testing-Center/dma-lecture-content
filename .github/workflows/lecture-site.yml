@@ -1,0 +1,56 @@
+# Rebuild and deploy https://dma.mattzeidenberg.com after every push to main.
+# The key can only upload this site's pages. The server checks them, fills in the course assistants and
+# puts them live. To stop updates, set the repository variable LECTURE_DEPLOY to off.
+name: Lecture site
+on:
+  push:
+    branches: [main]
+    paths: ["notebooks/**", "datasets/**", "schedule.json", "course.json", "tools/nb2pages/**", ".github/workflows/lecture-site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lecture-site
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lecture-site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main          # always the newest pages, also when an old run is repeated
+          path: course
+          persist-credentials: false
+      - name: Get the page builder (kept in the CS 1 repository)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NYU-Testing-Center/0001-lecture-content
+          ref: main
+          path: builder
+          sparse-checkout: tools/nb2pages
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/nb2pages
+          key: nb2pages-${{ hashFiles('builder/tools/nb2pages/vendor.py') }}
+      - name: Build the pages
+        run: |
+          pip install --quiet markdown==3.3.4
+          sh builder/tools/nb2pages/build_site.sh dma "$PWD/course" "$PWD/out/site"
+      - name: Send them to the server
+        env:
+          KEY: ${{ secrets.LECTURE_DEPLOY_KEY }}
+          LIVE: ${{ vars.LECTURE_DEPLOY }}
+        run: |
+          umask 077; mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          echo "dma.mattzeidenberg.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILZU7kNw8kLp1kq3aNYokNrHi07dGqGl8GMh0MHylG5n" > ~/.ssh/known_hosts
+          SSH="ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20"
+          SERVER=lecture-deploy@dma.mattzeidenberg.com
+          rsync -rz --checksum --delete --chmod=D755,F644 -e "$SSH" out/site/ $SERVER:./
+          if [ "$LIVE" = off ]; then echo "Uploaded, but LECTURE_DEPLOY is off: the live site is unchanged."; else $SSH $SERVER finish; fi
