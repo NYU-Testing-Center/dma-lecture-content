@@ -41,7 +41,7 @@ jobs:
       - name: Build the pages
         run: |
           pip install --quiet markdown==3.8.2
-          sh builder/tools/nb2pages/build_site.sh dma "$PWD/course" "$PWD/out/site"
+          sh builder/tools/nb2pages/build_site.sh dma course
       - name: Send them to the server
         env:
           KEY: ${{ secrets.LECTURE_DEPLOY_KEY }}
@@ -52,5 +52,5 @@ jobs:
           echo "dma.mattzeidenberg.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILZU7kNw8kLp1kq3aNYokNrHi07dGqGl8GMh0MHylG5n" > ~/.ssh/known_hosts
           SSH="ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20"
           SERVER=lecture-deploy@dma.mattzeidenberg.com
-          rsync -rz --checksum --delete --chmod=D755,F644 -e "$SSH" out/site/ $SERVER:./
+          rsync -rz --checksum --delete --chmod=D755,F644 -e "$SSH" course/web/ $SERVER:./
           if [ "$LIVE" = off ]; then echo "Uploaded, but LECTURE_DEPLOY is off: the live site is unchanged."; else $SSH $SERVER finish; fi
