@@ -1,6 +1,7 @@
 # Rebuild and deploy https://dma.mattzeidenberg.com after every push to main.
 # The key can only upload this site's pages. The server checks them, fills in the course assistants and
 # puts them live. To stop updates, set the repository variable LECTURE_DEPLOY to off.
+# The page builder is in the CS 1 repository. After changing it, run this by hand: Actions > Lecture site > Run workflow.
 name: Lecture site
 on:
   push:
