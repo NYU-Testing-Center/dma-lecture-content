@@ -156,5 +156,10 @@
   "title": "Reading: More on NoSQL and File Formats",
   "file": "reading-3-more-on-nosql-and-file-formats.ipynb",
   "after": 25
+ },
+ {
+  "number": null,
+  "title": "Review for the Final Exam",
+  "file": "review.ipynb"
  }
 ]
