@@ -3,16 +3,21 @@
   <book>
     <title>The Cat in the Hat</title>
     <author>Dr. Seuss</author>
-    <price>6.99</price>
+    <price>4.99</price>
   </book>
   <book>
     <title>Ender's Game</title>
     <author>Orson Scott Card</author>
-    <price>7.95</price>
+    <price>8.99</price>
   </book>
   <book>
     <title>Prey</title>
     <author>Michael Crichton</author>
-    <price>8.99</price>
+    <price>6.95</price>
+  </book>
+  <book>
+    <title>Honor Harrington</title>
+    <author>David Weber</author>
+    <price>8.75</price>
   </book>
 </bookList>
