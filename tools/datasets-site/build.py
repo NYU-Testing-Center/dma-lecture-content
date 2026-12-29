@@ -125,9 +125,9 @@ shutil.copytree(os.path.join(HERE, 'static'), SITE, dirs_exist_ok=True)
 
 # Notes shown under a dataset's name, by its displayed name.
 NOTES = {
-    'movies2.db': "The movie table after Lecture 22's INSERT examples (17 movies).",
+    'movies2.db': "The movie table after Lecture 18's INSERT examples (17 movies).",
     'movies2_with_genre.db': "Not the same as movies2.db: this one has a separate genre table. "
-                             "Two Lecture 22 PrairieLearn exercises use it under the name movies2.db.",
+                             "Two Lecture 19 PrairieLearn exercises use it under the name movies2.db.",
 }
 
 def lecture_names(d):

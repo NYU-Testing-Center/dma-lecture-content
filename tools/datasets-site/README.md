@@ -15,6 +15,10 @@ python3 inventory.py   # scan both repos; writes inventory.json (not committed)
 python3 build.py       # writes ../../datasets/
 ```
 
+If only lecture numbers changed, use `python3 inventory.py --uses` instead: it
+keeps each dataset's id, which the slides link to. A full scan gives a changed
+file a new id.
+
 `index.html` here is the page source; `build.py` inlines the dataset catalog
 into it. Data files are stored gzip-compressed and base64-encoded as `.txt`.
 `static/` has everything else the page loads: sql.js 1.10.3 and the fonts
