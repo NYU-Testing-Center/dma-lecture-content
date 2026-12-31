@@ -161,5 +161,10 @@
   "number": null,
   "title": "Review for the Final Exam",
   "file": "review.ipynb"
+ },
+ {
+  "number": null,
+  "title": "Your Data Tool Project",
+  "file": "project.ipynb"
  }
 ]
