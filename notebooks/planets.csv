@@ -1,0 +1,9 @@
+planet_id,planet_name,kind
+1,Mercury,rocky
+2,Venus,rocky
+3,Earth,rocky
+4,Mars,rocky
+5,Jupiter,gas giant
+6,Saturn,gas giant
+7,Uranus,ice giant
+8,Neptune,ice giant

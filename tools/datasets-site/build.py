@@ -35,9 +35,9 @@ def group_key(name, h, paths):
 
 # Merge entries with identical content under one dataset (aliases).
 groups = {}
-# movies.db is Lecture 18's empty starter table (the lecture's INSERTs fill it in);
-# movies2.db is the filled-in version, so the empty one isn't listed.
-SKIP_EMPTY = {'movies.db'}
+# Lecture 18's empty starter table (the lecture's INSERTs fill it in);
+# skyscrapers.db is the filled-in version, so the empty one isn't listed.
+SKIP_EMPTY = {'skyscrapers_empty.db'}
 # Listed as "Reference dataset", though no lecture or assignment uses them (the instructor wants them here)
 KEEP_UNUSED = {'readychef.db', 'category_groups.csv'}
 # Copies not published as datasets of their own: their uses are credited to the
@@ -47,7 +47,7 @@ FOLD_INTO = {
     '898dc4': '680b65',  # PrairieLearn's royals.db, until it also gets the years of reign
 }
 # The slides link to a dataset's id, which ends in its file's hash. A corrected file keeps its old id.
-KEEP_ID = {'6bf564': 'abfd7f', '680b65': '898dc4'}
+KEEP_ID = {'680b65': '898dc4'}
 folded = []
 for key, e in inv.items():
     name, h = key.split('|')
@@ -122,7 +122,7 @@ def use_label(u):
         return {'kind': 'lecture', 'n': n, 'label': f'Lecture {n}', 'title': LECTURES.get(n, '')}
     return {'kind': 'assignment', 'n': n, 'label': f'Assignment {n}', 'title': ''}
 
-# Two different files share the names movies2.db and students_and_courses.csv: label them.
+# Two different files share the name students_and_courses.csv: label them.
 name_count = {}
 for d in by_hash.values():
     for n in d['names']:
@@ -152,9 +152,10 @@ shutil.copytree(os.path.join(HERE, 'static'), SITE, dirs_exist_ok=True)
 # Notes shown under a dataset's name, by its displayed name.
 NOTES = {
     'admissions.dta': "A Stata file, shown here as a table. Download gives you the original file.",
-    'movies2.db': "The movie table after Lecture 18's INSERT examples (17 movies).",
-    'movies2_with_genre.db': "Not the same as movies2.db: this one has a separate genre table. "
-                             "Two Lecture 19 PrairieLearn exercises use it under the name movies2.db.",
+    'nyc311.db': "1 in 10 of the 311 complaints from Manhattan's Community Board 2, the area around NYU, 2010 to 2026. "
+                 "Source: NYC Open Data, 311 Service Requests.",
+    'planets.db': "All eight planets, but only some of the moons.",
+    'skyscrapers.db': "Some famous skyscrapers. New York is listed under two names on purpose, for the data cleaning example.",
 }
 
 def lecture_names(d):

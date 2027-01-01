@@ -1,0 +1,13 @@
+moon_id,moon_name,discovered,discoverer,planet_id
+1,Moon,,,3
+2,Phobos,1877,Asaph Hall,4
+3,Deimos,1877,Asaph Hall,4
+4,Io,1610,Galileo Galilei,5
+5,Europa,1610,Galileo Galilei,5
+6,Ganymede,1610,Galileo Galilei,5
+7,Titan,1655,Christiaan Huygens,6
+8,Titania,1787,William Herschel,7
+9,Oberon,1787,William Herschel,7
+10,Triton,1846,William Lassell,8
+11,Charon,1978,James Christy,
+12,Dysnomia,2005,Mike Brown and others,
