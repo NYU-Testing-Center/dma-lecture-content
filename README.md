@@ -163,10 +163,10 @@ code you can run.
 notebook. These are meant to be run. Press `↓` to step down through them, then
 `→` to move on (see section 3).
 
-**In-class exercises** — an amber card marked 🧪 `IN-CLASS EXERCISE`:
+**Required lecture exercises** — an amber card marked 🧪 `REQUIRED LECTURE EXERCISE`:
 
 ```
-🧪 IN-CLASS EXERCISE
+🧪 REQUIRED LECTURE EXERCISE
 Finding Primes
 
 Exercise link:  <PrairieLearn URL here>
