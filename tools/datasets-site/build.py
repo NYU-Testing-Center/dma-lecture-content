@@ -44,10 +44,10 @@ KEEP_UNUSED = {'readychef.db', 'category_groups.csv'}
 # other dataset instead (starts of the files' MD5 hashes).
 FOLD_INTO = {
     '466980': 'b3530f',  # the lectures' msft.db has the same MSFT table as Assignment 11's, which also has four views
-    'abfd7f': '6bf564',  # PrairieLearn's movies2.db still has two wrong release years (Alien Covenant and 2046)
+    '898dc4': '680b65',  # PrairieLearn's royals.db, until it also gets the years of reign
 }
 # The slides link to a dataset's id, which ends in its file's hash. A corrected file keeps its old id.
-KEEP_ID = {'6bf564': 'abfd7f'}
+KEEP_ID = {'6bf564': 'abfd7f', '680b65': '898dc4'}
 folded = []
 for key, e in inv.items():
     name, h = key.split('|')
