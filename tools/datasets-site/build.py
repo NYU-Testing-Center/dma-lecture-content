@@ -1,9 +1,9 @@
 """Build the DMA dataset browser: site/data/*.gz plus site/catalog.js.
 
-Usage is listed for lectures and assignments only. Quizzes, exams and
-practice/sample finals are never mentioned.
+Usage is listed for lectures, readings, the review and assignments only. Quizzes, exams and
+practice/sample finals are never mentioned, and a file that only they use is left out.
 """
-import base64, csv, glob, gzip, hashlib, io, json, os, re, shutil, sqlite3
+import base64, csv, gzip, hashlib, json, os, re, shutil, sqlite3, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', '..', 'datasets')  # published by GitHub Pages
@@ -12,10 +12,15 @@ inv = json.load(open(os.path.join(HERE, 'inventory.json')))
 # The lecture titles the site uses
 LECTURES = {m['number']: m['title'] for m in json.load(open(os.path.join(HERE, '..', '..', 'notebooks', 'manifest.json')))
             if isinstance(m.get('number'), int)}
+READINGS = {int(m['file'].split('-')[1]): m['title'] for m in json.load(open(os.path.join(HERE, '..', '..', 'notebooks', 'manifest.json')))
+            if m['file'].startswith('reading-')}
 
 def kind(name):
     ext = name.rsplit('.', 1)[-1].lower()
-    return {'db': 'sqlite', 'sqlite': 'sqlite', 'csv': 'csv', 'tsv': 'csv', 'json': 'json'}[ext]
+    return {'db': 'sqlite', 'sqlite': 'sqlite', 'csv': 'csv', 'tsv': 'csv', 'json': 'json', 'txt': 'text', 'xml': 'text', 'dta': 'text'}[ext]
+
+def from_lectures(path):
+    return '/questions/' not in path   # the other files are in the PrairieLearn repo
 
 def group_key(name, h, paths):
     """Files with identical content are one dataset. CSVs also count as identical
@@ -29,22 +34,24 @@ def group_key(name, h, paths):
 
 # Merge entries with identical content under one dataset (aliases).
 groups = {}
-SKIP_BROKEN = {'athlete_events.db'}  # truncated file in the lecture repo; unused
-# movies.db is Lecture 22's empty starter table (the lecture's INSERTs fill it in);
+# movies.db is Lecture 18's empty starter table (the lecture's INSERTs fill it in);
 # movies2.db is the filled-in version, so the empty one isn't listed.
 SKIP_EMPTY = {'movies.db'}
 # Copies not published as datasets of their own: their uses are credited to the
-# same-named dataset instead. Lecture 29's msft.db has the same MSFT table as
-# Assignment 11's msft.db, which also has four views; listing both would show two
-# near-identical msft.db entries.
-FOLD_INTO_SAME_NAME = {os.path.expanduser('~/dma-lecture-content/notebooks/msft.db')}
+# other dataset instead (starts of the files' MD5 hashes).
+FOLD_INTO = {
+    '466980': 'b3530f',  # the lectures' msft.db has the same MSFT table as Assignment 11's, which also has four views
+    'abfd7f': '6bf564',  # PrairieLearn's movies2.db still has two wrong release years (Alien Covenant and 2046)
+}
+# The slides link to a dataset's id, which ends in its file's hash. A corrected file keeps its old id.
+KEEP_ID = {'6bf564': 'abfd7f'}
 folded = []
 for key, e in inv.items():
     name, h = key.split('|')
-    if name in SKIP_BROKEN or name in SKIP_EMPTY:
+    if name in SKIP_EMPTY or not e['uses']:
         continue
-    if e['paths'] and all(p in FOLD_INTO_SAME_NAME for p in e['paths']):
-        folded.append((name, e))
+    if h[:6] in FOLD_INTO:
+        folded.append((FOLD_INTO[h[:6]], e))
         continue
     d = groups.setdefault(group_key(name, h, e['paths']),
                           {'names': [], 'paths': [], 'uses': set(), 'hashes': {}})
@@ -54,16 +61,16 @@ for key, e in inv.items():
     for p in e['paths']:
         d['hashes'][p] = h
     d['uses'] |= {tuple(u) for u in e['uses']}
-for name, e in folded:
-    targets = [d for d in groups.values() if name in d['names']]
-    assert len(targets) == 1, f'{name}: expected one dataset to fold into, found {len(targets)}'
+for start, e in folded:
+    targets = [d for d in groups.values() if any(h.startswith(start) for h in d['hashes'].values())]
+    assert len(targets) == 1, f'{start}: expected one dataset to fold into, found {len(targets)}'
     targets[0]['uses'] |= {tuple(u) for u in e['uses']}
 
 # When the copies differ (BOM / line endings), publish the lecture notebook's copy
 # and keep its hash in the dataset's id.
 by_hash = {}
 for d in groups.values():
-    d['paths'].sort(key=lambda p: 'dma-lecture-content' not in p)
+    d['paths'].sort(key=lambda p: not from_lectures(p))
     by_hash[d['hashes'][d['paths'][0]]] = d
 
 def describe_sqlite(path):
@@ -98,8 +105,16 @@ def describe_json(path):
         return {'shape': 'list', 'rows': len(data), 'columns': [{'name': k} for k in keys]}
     return {'shape': 'object', 'keys': list(data)[:50]}
 
+def describe_text(path):
+    raw = open(path, 'rb').read()
+    return {'lines': len(raw.decode('utf-8').splitlines())}
+
 def use_label(u):
     t, n = u
+    if t == 'reading':
+        return {'kind': t, 'n': n, 'label': READINGS[n], 'title': ''}
+    if t == 'review':
+        return {'kind': t, 'n': n, 'label': 'Review', 'title': ''}
     if t == 'lecture':
         return {'kind': 'lecture', 'n': n, 'label': f'Lecture {n}', 'title': LECTURES.get(n, '')}
     return {'kind': 'assignment', 'n': n, 'label': f'Assignment {n}', 'title': ''}
@@ -110,6 +125,21 @@ for d in by_hash.values():
     for n in d['names']:
         name_count[n] = name_count.get(n, 0) + 1
 
+# A file that hasn't changed keeps its stored form, so that a rebuild adds nothing to the repo's history
+old = {}
+if os.path.isdir(os.path.join(SITE, 'data')):
+    for f in os.listdir(os.path.join(SITE, 'data')):
+        old['data/' + f] = open(os.path.join(SITE, 'data', f)).read()
+
+def store(name, raw):
+    """Save one file as gzip + base64. Returns its compressed size."""
+    text = old.get(name)
+    if text is None or gzip.decompress(base64.b64decode(text)) != raw:
+        text = base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode()
+    with open(os.path.join(SITE, name), 'w') as fh:
+        fh.write(text)
+    return len(base64.b64decode(text))
+
 if os.path.isdir(SITE):
     shutil.rmtree(SITE)
 os.makedirs(os.path.join(SITE, 'data'))
@@ -118,13 +148,14 @@ shutil.copytree(os.path.join(HERE, 'static'), SITE, dirs_exist_ok=True)
 
 # Notes shown under a dataset's name, by its displayed name.
 NOTES = {
+    'admissions.dta': "A Stata file, shown here as a table. Download gives you the original file.",
     'movies2.db': "The movie table after Lecture 18's INSERT examples (17 movies).",
     'movies2_with_genre.db': "Not the same as movies2.db: this one has a separate genre table. "
                              "Two Lecture 19 PrairieLearn exercises use it under the name movies2.db.",
 }
 
 def lecture_names(d):
-    return {os.path.basename(p) for p in d['paths'] if 'dma-lecture-content' in p}
+    return {os.path.basename(p) for p in d['paths'] if from_lectures(p)}
 
 catalog, total_gz = [], 0
 for h, d in sorted(by_hash.items(), key=lambda kv: kv[1]['names'][0].lower()):
@@ -140,19 +171,30 @@ for h, d in sorted(by_hash.items(), key=lambda kv: kv[1]['names'][0].lower()):
     k = kind(primary)
     note = NOTES.get(primary, '')
     if not note and name_count[primary] > 1:
-        note = ('Lecture notebook version' if 'dma-lecture-content' in src else 'PrairieLearn exercise version')
-    slug = re.sub(r'[^A-Za-z0-9]+', '-', primary.rsplit('.', 1)[0]).strip('-').lower() + '-' + h[:6]
+        note = ('Lecture notebook version' if from_lectures(src) else 'PrairieLearn exercise version')
+    slug = re.sub(r'[^A-Za-z0-9]+', '-', primary.rsplit('.', 1)[0]).strip('-').lower() + '-' + KEEP_ID.get(h[:6], h[:6])
     gzname = f'data/{slug}.{primary.rsplit(".", 1)[1].lower()}.gz.b64.txt'
     raw = open(src, 'rb').read()
-    gz = gzip.compress(raw, 9)
-    open(os.path.join(SITE, gzname), 'w').write(base64.b64encode(gz).decode())
-    total_gz += len(gz)
-    info = {'sqlite': describe_sqlite, 'csv': describe_csv, 'json': describe_json}[k](src)
-    uses = sorted(d['uses'], key=lambda u: (u[0] != 'lecture', u[1]))
+    gz = store(gzname, raw)
+    total_gz += gz
+    extra = {}
+    if k == 'text':
+        extra['format'] = {'txt': 'Text', 'xml': 'XML', 'dta': 'Stata'}[primary.rsplit('.', 1)[1].lower()]
+    if primary.endswith('.dta'):
+        # The page can't read Stata files, so it also gets the same table as CSV
+        import pandas as pd
+        table = os.path.join(tempfile.mkdtemp(), 'table.csv')
+        pd.read_stata(src).to_csv(table, index=False, float_format='%g')
+        extra['view'] = f'data/{slug}.view.csv.gz.b64.txt'
+        store(extra['view'], open(table, 'rb').read())
+        info = describe_csv(table)
+    else:
+        info = {'sqlite': describe_sqlite, 'csv': describe_csv, 'json': describe_json, 'text': describe_text}[k](src)
+    uses = sorted(d['uses'], key=lambda u: (['lecture', 'reading', 'review', 'hw'].index(u[0]), u[1]))
     catalog.append({
         'id': slug, 'name': primary, 'aliases': names[1:], 'note': note, 'kind': k,
-        'bytes': len(raw), 'gzBytes': len(gz), 'file': gzname,
-        'uses': [use_label(u) for u in uses], 'info': info,
+        'bytes': len(raw), 'gzBytes': gz, 'file': gzname,
+        'uses': [use_label(u) for u in uses], 'info': info, **extra,
     })
 
 # Inline the catalog into the page (a separate script file doesn't load in the artifact viewer).

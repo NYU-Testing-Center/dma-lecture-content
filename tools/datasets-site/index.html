@@ -27,6 +27,8 @@ header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-cont
 h1 { font: 600 1.6rem/1.2 var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 h1 .course { color: var(--accent); }
 .home-link { color: inherit; text-decoration: none; }
+.up { margin: 0 0 6px; font-size: 13.5px; }
+.up a { color: var(--accent); }
 .lede { color: var(--muted); margin: 4px 0 0; max-width: 65ch; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .finder { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
@@ -119,8 +121,9 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
 <div class="wrap">
   <header class="top">
     <div>
+      <p class="up"><a href="https://dma.mattzeidenberg.com/">← All lectures</a></p>
       <h1><a href="#home" class="home-link"><span class="course">DMA</span> Datasets</a></h1>
-      <p class="lede">Every data file used in Data Management and Analysis lectures and assignments. Pick one to look inside; SQLite databases can be queried right here in your browser.</p>
+      <p class="lede">Every data file used in the lectures, readings, review and assignments of Data Management and Analysis. Pick one to look inside; SQLite databases can be queried right here in your browser.</p>
     </div>
   </header>
 
@@ -144,13 +147,14 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
   const fmtBytes = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
   const fmtInt = n => n == null ? '?' : n.toLocaleString('en-US');
   let kindFilter = 'all', current = null, SQLp = null;
-  const raw = {};   // id -> Uint8Array
+  const raw = {};   // file -> Uint8Array
   const dbs = {};   // id -> sql.js Database
 
   // ---------- catalog rail ----------
   function summary(d) {
     if (d.kind === 'sqlite') { const t = d.info.tables.filter(t => !t.view); return t.length + (t.length === 1 ? ' table' : ' tables'); }
-    if (d.kind === 'csv') return fmtInt(d.info.rows) + ' rows · ' + d.info.columns.length + ' columns';
+    if (d.info.lines != null) return fmtInt(d.info.lines) + ' lines';
+    if (d.kind === 'csv' || d.view) return fmtInt(d.info.rows) + ' rows · ' + d.info.columns.length + ' columns';
     return d.info.shape === 'list' ? fmtInt(d.info.rows) + ' records' : 'object';
   }
   function haystack(d) {
@@ -168,9 +172,11 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
 
   // ---------- loading ----------
   // Each file is stored gzip-compressed and base64-encoded as text.
-  async function loadBytes(d) {
-    if (raw[d.id]) return raw[d.id];
-    const res = await fetch(d.file);
+  // A Stata file also has a CSV copy to show (view); Download gives the original.
+  async function loadBytes(d, original) {
+    const file = d.view && !original ? d.view : d.file;
+    if (raw[file]) return raw[file];
+    const res = await fetch(file);
     if (!res.ok) throw new Error('Could not download ' + d.name + ' (HTTP ' + res.status + ').');
     const b64 = (await res.text()).trim();
     const bin = atob(b64);
@@ -178,7 +184,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
     for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
     const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
     buf = new Uint8Array(await new Response(ds).arrayBuffer());
-    return (raw[d.id] = buf);
+    return (raw[file] = buf);
   }
   // Prefer the WebAssembly build; if the viewer blocks it, load the pure-JavaScript build instead.
   function loadScript(src) {
@@ -245,7 +251,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
     const extra = d.aliases && d.aliases.length ? `<span>Also published as ${d.aliases.map(a => '<code>' + esc(a) + '</code>').join(', ')}</span>` : '';
     return `<section class="panel ds-head">
       <a class="back" href="#home">← All datasets</a>
-      <div class="ds-title"><span class="badge ${d.kind}">${d.kind === 'sqlite' ? 'SQLite' : d.kind.toUpperCase()}</span><h2>${esc(d.name)}</h2>
+      <div class="ds-title"><span class="badge ${d.kind}">${d.format || (d.kind === 'sqlite' ? 'SQLite' : d.kind.toUpperCase())}</span><h2>${esc(d.name)}</h2>
         <button class="btn dl-btn" data-dl="${esc(d.id)}" title="Save the original ${esc(d.name)} to your computer">Download</button></div>
       <div class="meta"><span>${fmtBytes(d.bytes)}</span><span>${esc(summary(d))}</span>${d.note ? `<span>${esc(d.note)}</span>` : ''}${extra}</div>
       <div class="uses" aria-label="Used in">${uses}</div>
@@ -474,11 +480,24 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
     }
   }
 
+  // Text and XML files
+  async function showText(d) {
+    const MAX = 1000;
+    $('#main').innerHTML = headHTML(d) + `<section class="panel"><div class="cols"><h3>Contents</h3><span class="hint" id="tinfo">Loading…</span></div><div id="tout"></div></section>`;
+    let lines;
+    try { lines = (await text(d)).replace(/\r?\n$/, '').split(/\r?\n/); }
+    catch (err) { $('#tout').innerHTML = `<div class="error">${esc(err.message)}</div>`; return; }
+    if (current !== d) return;
+    $('#tinfo').textContent = lines.length > MAX ? `The first ${fmtInt(MAX)} of ${fmtInt(lines.length)} lines` : fmtInt(lines.length) + ' lines';
+    $('#tout').innerHTML = `<div class="scroll"><pre class="json">${esc(lines.slice(0, MAX).join('\n'))}</pre></div>`;
+  }
+
   // Home: every dataset, grouped by type.
   const GROUPS = [
     ['sqlite', 'SQLite databases', 'Open one to see its tables and run SQL queries.'],
     ['csv', 'CSV files', 'Browse and filter the rows, or load the file into SQLite to query it.'],
     ['json', 'JSON files', 'Records are shown as a table; nested values appear as JSON.'],
+    ['text', 'Text and other files', 'Plain text, XML and Stata files.'],
   ];
   function showHome() {
     current = null;
@@ -486,7 +505,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
     $('#main').innerHTML = `<section class="panel finder" aria-label="Find a dataset">
         <input class="search" id="search" type="search" placeholder="Search names, tables, columns, lectures" autocomplete="off" value="${esc(query)}">
         <div class="filters" role="group" aria-label="File type">
-          ${[['all', 'All'], ['sqlite', 'SQLite'], ['csv', 'CSV'], ['json', 'JSON']].map(([k, l]) => `<button class="chip-btn" data-kind="${k}" aria-pressed="${kindFilter === k}">${l}</button>`).join('')}
+          ${[['all', 'All'], ['sqlite', 'SQLite'], ['csv', 'CSV'], ['json', 'JSON'], ['text', 'Text and other']].map(([k, l]) => `<button class="chip-btn" data-kind="${k}" aria-pressed="${kindFilter === k}">${l}</button>`).join('')}
         </div>
         <span class="count hint" id="count"></span>
       </section><div id="groups" style="display:grid;gap:16px"></div>`;
@@ -527,10 +546,10 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
     renderList();
     document.title = d.name + ' · DMA Datasets';
     window.scrollTo(0, 0);
-    ({ sqlite: showSqlite, csv: showCsv, json: showJson })[d.kind](d);
+    (d.view ? showCsv : { sqlite: showSqlite, csv: showCsv, json: showJson, text: showText }[d.kind])(d);
   }
   // Download buttons (dataset page and home tables): save the original file under its own name.
-  const MIME = { sqlite: 'application/vnd.sqlite3', csv: 'text/csv', json: 'application/json' };
+  const MIME = { sqlite: 'application/vnd.sqlite3', csv: 'text/csv', json: 'application/json', text: 'application/octet-stream' };
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-dl]');
     if (!b || b.disabled) return;
@@ -539,7 +558,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 24px; max-width: 80
     const label = b.textContent;
     b.disabled = true; b.textContent = 'Preparing…';
     try {
-      const url = URL.createObjectURL(new Blob([await loadBytes(d)], { type: MIME[d.kind] || 'application/octet-stream' }));
+      const url = URL.createObjectURL(new Blob([await loadBytes(d, true)], { type: MIME[d.kind] || 'application/octet-stream' }));
       const a = document.createElement('a');
       a.href = url; a.download = d.name;
       document.body.appendChild(a); a.click(); a.remove();
