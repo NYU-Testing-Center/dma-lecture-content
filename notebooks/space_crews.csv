@@ -1,0 +1,19 @@
+mission,description,rocket_name,rocket_height_ft,launch_date,launch_pad,astronaut_name,astronaut_id,birth_year
+Gemini 8,First docking of two spacecraft,Titan II,109,1966-03-16,LC-19,Neil Armstrong,armstrong,1930
+Gemini 8,First docking of two spacecraft,Titan II,109,1966-03-16,LC-19,David Scott,scott,1932
+Gemini 12,Practice working on spacewalks,Titan II,109,1966-11-11,LC-19,Jim Lovell,lovell,1928
+Gemini 12,Practice working on spacewalks,Titan II,109,1966-11-11,LC-19,Buzz Aldrin,aldrin,1930
+Apollo 8,First people to orbit the Moon,Saturn V,363,1968-12-21,LC-39A,Frank Borman,borman,1928
+Apollo 8,First people to orbit the Moon,Saturn V,363,1968-12-21,LC-39A,Jim Lovell,lovell,1928
+Apollo 8,First people to orbit the Moon,Saturn V,363,1968-12-21,LC-39A,William Anders,anders,1933
+Apollo 10,Rehearsal for the Moon landing,Saturn V,363,1969-05-18,LC-39B,Thomas Stafford,stafford,1930
+Apollo 10,Rehearsal for the Moon landing,Saturn V,363,1969-05-18,LC-39B,John Young,young,1930
+Apollo 10,Rehearsal for the Moon landing,Saturn V,363,1969-05-18,LC-39B,Gene Cernan,cernan,1934
+Apollo 11,First landing on the Moon,Saturn V,363,1969-07-16,LC-39A,Neil Armstrong,armstrong,1930
+Apollo 11,First landing on the Moon,Saturn V,363,1969-07-16,LC-39A,Michael Collins,collins,1930
+Apollo 11,First landing on the Moon,Saturn V,363,1969-07-16,LC-39A,Buzz Aldrin,aldrin,1930
+Apollo 13,Landing canceled after an explosion,Saturn V,363,1970-04-11,LC-39A,Jim Lovell,lovell,1928
+Apollo 13,Landing canceled after an explosion,Saturn V,363,1970-04-11,LC-39A,Jack Swigert,swigert,1931
+Apollo 13,Landing canceled after an explosion,Saturn V,363,1970-04-11,LC-39A,Fred Haise,haise,1933
+STS-1,First flight of the Space Shuttle,Space Shuttle,184,1981-04-12,LC-39A,John Young,young,1930
+STS-1,First flight of the Space Shuttle,Space Shuttle,184,1981-04-12,LC-39A,Robert Crippen,crippen,1937
