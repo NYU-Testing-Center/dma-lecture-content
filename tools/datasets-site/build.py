@@ -1,7 +1,8 @@
 """Build the DMA dataset browser: site/data/*.gz plus site/catalog.js.
 
 Usage is listed for lectures, readings, the review and assignments only. Quizzes, exams and
-practice/sample finals are never mentioned, and a file that only they use is left out.
+practice/sample finals are never mentioned, and a file that only they use is left out
+(except KEEP_UNUSED, whose uses aren't given).
 """
 import base64, csv, gzip, hashlib, json, os, re, shutil, sqlite3, tempfile
 
@@ -37,6 +38,8 @@ groups = {}
 # movies.db is Lecture 18's empty starter table (the lecture's INSERTs fill it in);
 # movies2.db is the filled-in version, so the empty one isn't listed.
 SKIP_EMPTY = {'movies.db'}
+# Listed as "Reference dataset", though no lecture or assignment uses them (the instructor wants them here)
+KEEP_UNUSED = {'readychef.db', 'category_groups.csv'}
 # Copies not published as datasets of their own: their uses are credited to the
 # other dataset instead (starts of the files' MD5 hashes).
 FOLD_INTO = {
@@ -48,7 +51,7 @@ KEEP_ID = {'6bf564': 'abfd7f'}
 folded = []
 for key, e in inv.items():
     name, h = key.split('|')
-    if name in SKIP_EMPTY or not e['uses']:
+    if name in SKIP_EMPTY or not (e['uses'] or name in KEEP_UNUSED):
         continue
     if h[:6] in FOLD_INTO:
         folded.append((FOLD_INTO[h[:6]], e))

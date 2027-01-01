@@ -7,7 +7,8 @@ It collects every CSV, SQLite, JSON, text, XML and Stata data file from this rep
 from the PrairieLearn course repo (`~/pl-nyu-cs479`), removes duplicates, and
 lists where each is used in lectures, readings, the review and assignments only.
 Quizzes, exams and practice/sample finals are never mentioned, and files that
-only they use (or that nothing uses) are left out.
+only they use (or that nothing uses) are left out, except those in `KEEP_UNUSED` in
+`build.py`, which are listed as reference datasets.
 
 To rebuild after the data changes:
 
